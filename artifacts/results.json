@@ -1,0 +1,174 @@
+{
+  "dataset": {
+    "specimens": 1030,
+    "mixes": 428,
+    "strength_mpa_median": 34.44
+  },
+  "audit": [
+    {
+      "check": "Specimens",
+      "count": 1030,
+      "action": "kept"
+    },
+    {
+      "check": "Distinct mixes",
+      "count": 428,
+      "action": "used as CV groups"
+    },
+    {
+      "check": "Exact duplicate rows (same mix, age and strength)",
+      "count": 25,
+      "action": "kept as replicates, same group"
+    },
+    {
+      "check": "Specimens sharing their mix with another row",
+      "count": 784,
+      "action": "grouped so a mix is never in train and test"
+    },
+    {
+      "check": "Mixes tested at 2 ages or more",
+      "count": 182,
+      "action": "grouped"
+    },
+    {
+      "check": "Specimens tested at 28 days",
+      "count": 425,
+      "action": "reference age"
+    },
+    {
+      "check": "Specimens older than 90 days",
+      "count": 136,
+      "action": "kept, sparse"
+    }
+  ],
+  "kpis": {
+    "Abrams law|Grouped K-fold over mixes": 12.041,
+    "LightGBM|Grouped K-fold over mixes": 5.156,
+    "LightGBM monotone|Grouped K-fold over mixes": 5.313,
+    "Ridge|Grouped K-fold over mixes": 7.099,
+    "Abrams law|K-fold over rows": 11.977,
+    "LightGBM|K-fold over rows": 4.102,
+    "LightGBM monotone|K-fold over rows": 4.281,
+    "Ridge|K-fold over rows": 6.984,
+    "late|Abrams law": 41.52,
+    "late|LightGBM": 15.0,
+    "late|LightGBM monotone": 15.51,
+    "late|Ridge": 31.82,
+    "lgbm_grouped_r2": 0.904,
+    "lgbm_rows_r2": 0.94,
+    "age_curve_drops_lgbm": 4,
+    "age_curve_drops_monotone": 0
+  },
+  "scores": [
+    {
+      "protocol": "Grouped K-fold over mixes",
+      "model": "Abrams law",
+      "rmse_mean": 12.0409,
+      "rmse_std": 0.0381,
+      "mae_mean": 9.1829,
+      "mae_std": 0.027,
+      "r2_mean": 0.48,
+      "r2_std": 0.0033
+    },
+    {
+      "protocol": "Grouped K-fold over mixes",
+      "model": "LightGBM",
+      "rmse_mean": 5.1564,
+      "rmse_std": 0.2167,
+      "mae_mean": 3.611,
+      "mae_std": 0.1472,
+      "r2_mean": 0.9045,
+      "r2_std": 0.0079
+    },
+    {
+      "protocol": "Grouped K-fold over mixes",
+      "model": "LightGBM monotone",
+      "rmse_mean": 5.3126,
+      "rmse_std": 0.2004,
+      "mae_mean": 3.7031,
+      "mae_std": 0.1463,
+      "r2_mean": 0.8987,
+      "r2_std": 0.0076
+    },
+    {
+      "protocol": "Grouped K-fold over mixes",
+      "model": "Ridge",
+      "rmse_mean": 7.0987,
+      "rmse_std": 0.0183,
+      "mae_mean": 5.5507,
+      "mae_std": 0.022,
+      "r2_mean": 0.8193,
+      "r2_std": 0.0009
+    },
+    {
+      "protocol": "K-fold over rows",
+      "model": "Abrams law",
+      "rmse_mean": 11.977,
+      "rmse_std": 0.0093,
+      "mae_mean": 9.1517,
+      "mae_std": 0.0094,
+      "r2_mean": 0.4855,
+      "r2_std": 0.0008
+    },
+    {
+      "protocol": "K-fold over rows",
+      "model": "LightGBM",
+      "rmse_mean": 4.1023,
+      "rmse_std": 0.0846,
+      "mae_mean": 2.6798,
+      "mae_std": 0.0655,
+      "r2_mean": 0.9396,
+      "r2_std": 0.0025
+    },
+    {
+      "protocol": "K-fold over rows",
+      "model": "LightGBM monotone",
+      "rmse_mean": 4.2811,
+      "rmse_std": 0.0564,
+      "mae_mean": 2.9336,
+      "mae_std": 0.0621,
+      "r2_mean": 0.9343,
+      "r2_std": 0.0017
+    },
+    {
+      "protocol": "K-fold over rows",
+      "model": "Ridge",
+      "rmse_mean": 6.9838,
+      "rmse_std": 0.0388,
+      "mae_mean": 5.4773,
+      "mae_std": 0.0303,
+      "r2_mean": 0.8251,
+      "r2_std": 0.0019
+    }
+  ],
+  "late_age": [
+    {
+      "model": "Abrams law",
+      "rmse": 41.5195,
+      "mae": 29.0386,
+      "r2": -8.5369,
+      "bias": 27.3681
+    },
+    {
+      "model": "LightGBM",
+      "rmse": 14.9955,
+      "mae": 13.5675,
+      "r2": -0.244,
+      "bias": -13.096
+    },
+    {
+      "model": "LightGBM monotone",
+      "rmse": 15.5086,
+      "mae": 13.9391,
+      "r2": -0.3306,
+      "bias": -13.4921
+    },
+    {
+      "model": "Ridge",
+      "rmse": 31.8178,
+      "mae": 21.0148,
+      "r2": -4.6007,
+      "bias": 18.5658
+    }
+  ]
+}
